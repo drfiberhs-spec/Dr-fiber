@@ -16,5 +16,679 @@
   <style rel="stylesheet" crossorigin>html,body,#root{min-height:100%;margin:0}body{background:var(--ds-page)}.file-nav{border-bottom:1px solid var(--ds-hairline);flex-wrap:wrap;gap:20px;display:flex}.file-nav a{color:var(--ds-ink-2);padding:10px 0;text-decoration:none}.file-nav a[aria-current=page]{color:var(--ds-ink);box-shadow:inset 0 -1px 0 var(--ds-ink)}@media (width<=600px){.file-nav a{align-items:center;min-height:44px;display:inline-flex}}.df-app{color:var(--ds-ink);font-family:inherit}.df-head{color:#fff;text-align:center;background:linear-gradient(135deg,#04121f,#0a2a43);border-radius:16px;padding:22px 18px 26px;position:relative;overflow:hidden}.df-head h1{letter-spacing:0;color:#fff;margin:6px 0 2px;font-size:28px}.df-head p{color:#8fe9ff;margin:0;font-size:15px}.df-logo{justify-content:center;align-items:flex-end;gap:5px;height:28px;display:flex}.df-logo i{background:linear-gradient(#00e5ff,#3dffa8);border-radius:3px;width:5px;box-shadow:0 0 8px #00e5ff}.df-logo i:first-child{height:12px}.df-logo i:nth-child(2){height:24px}.df-logo i:nth-child(3){height:18px}.df-logo i:nth-child(4){height:28px}.df-beam{inset-inline:0;background:linear-gradient(90deg,#0000,#00e5ff,#3dffa8,#0000);height:3px;position:absolute;bottom:0;box-shadow:0 0 12px #00e5ff}.df-tabs{gap:6px;margin:14px 0;display:flex}.df-tabs button{border:1px solid var(--ds-hairline);min-height:46px;font:inherit;color:var(--ds-ink-2);background:#fff;border-radius:12px;flex:1;font-size:15px}.df-tabs button.on{color:#fff;background:#0a2a43;border-color:#0a2a43;box-shadow:0 0 0 2px #00e5ff55}.df-big{color:var(--ds-ink-2);margin-bottom:10px;font-size:14px;display:block}.df-big input{box-sizing:border-box;width:100%;min-height:46px;font:inherit;border:1px solid var(--ds-hairline);border-radius:10px;margin-top:4px;padding:6px 10px;font-size:17px;display:block}.df-card{border:1px solid var(--ds-hairline);background:#fff;border-radius:14px;margin-bottom:10px;padding:12px}.df-card[data-set="1"]{border-color:#00c2d9}.df-name{margin-bottom:8px;font-size:17px;font-weight:700}.df-row{justify-content:space-between;align-items:center;display:flex}.df-row .df-name{margin:0}.df-seg{grid-template-columns:repeat(3,1fr);gap:6px;display:grid}.df-seg button{border:1px solid var(--ds-hairline);min-height:46px;font:inherit;color:var(--ds-ink-2);background:#f4f7f9;border-radius:10px;padding:4px;font-size:14px}.df-seg button.on{color:#fff;border-color:#0000;font-weight:700}.df-seg button.s0.on{background:#0a8f6a}.df-seg button.s1.on{background:#c0392b}.df-seg button.s2.on{background:#0b73b8}.df-fields{grid-template-columns:1fr 2fr;gap:8px;margin-top:8px;display:grid}.df-fields label{color:var(--ds-ink-2);font-size:12px}.df-fields input,.df-add input{box-sizing:border-box;width:100%;min-height:44px;font:inherit;border:1px solid var(--ds-hairline);border-radius:10px;margin-top:3px;padding:6px 10px;font-size:16px;display:block}.df-add{gap:8px;margin-bottom:12px;display:flex}.df-add input{margin:0}.df-btn{color:#fff;min-height:46px;font:inherit;background:#0a2a43;border:0;border-radius:10px;padding:0 18px;font-size:16px}.df-ghost,.df-danger{min-height:44px;font:inherit;border:1px solid var(--ds-hairline);background:#fff;border-radius:10px;padding:0 14px}.df-danger{color:#fff;background:#c0392b;border-color:#c0392b}.df-sum{text-align:center;color:var(--ds-ink-2);grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px;display:grid}.df-sum b{color:var(--ds-ink);font-size:22px;display:block}.df-count,.df-status,.df-empty{color:var(--ds-ink-2);margin:8px 0;font-size:13px}.df-h{margin:16px 0 6px;font-size:16px}.df-note{background:#f4f7f9;border-radius:8px;margin:4px 0;padding:8px 10px;font-size:14px}.df-fields1{gap:8px;display:grid}.df-fields1 input{box-sizing:border-box;width:100%;min-height:46px;font:inherit;border:1px solid var(--ds-hairline);border-radius:10px;padding:6px 10px;font-size:16px}.df-err{color:#c0392b;margin:8px 0 0;font-size:14px}.df-who{justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;display:flex}.df-ph{color:var(--ds-ink-2);margin-inline-start:6px;font-size:13px;font-weight:400}.df-brand{text-align:center;margin:16px 0 8px}.df-logoph{letter-spacing:2px;color:#0a2a43;direction:ltr;border:2px dashed #00c2d9;border-radius:14px;padding:14px 26px;font-size:20px;font-weight:800;display:inline-block}.df-hr{color:var(--ds-ink-2);margin:10px 0 0;font-size:16px}.df-link{min-height:44px;font:inherit;color:#0b73b8;background:0 0;border:0;margin-top:10px;padding:10px 0;text-decoration:underline}.df-reset{gap:8px;margin-top:10px;display:grid}.df-reset p{color:var(--ds-ink-2);margin:0;font-size:14px}.df-pw{position:relative}.df-pw input{padding-left:52px!important}.df-eye{width:48px;height:100%;min-height:46px;color:var(--ds-ink-2);background:0 0;border:0;justify-content:center;align-items:center;display:flex;position:absolute;top:0;left:0}.df-more{color:#0b73b8;font-size:13px;font-weight:400}.df-back{margin:12px 0 4px}.df-big2{margin:6px 0 10px;font-size:22px}.df-dayhead{justify-content:space-between;align-items:center;gap:8px;display:flex}.df-date{font-weight:700}.df-badge{color:#fff;border-radius:999px;padding:4px 10px;font-size:14px}.df-badge.s0{background:#0a8f6a}.df-badge.s1{background:#c0392b}.df-badge.s2{background:#0b73b8}.df-line{margin:8px 0 0;font-size:15px}.df-tabs{flex-wrap:wrap}.df-tabs button{min-width:22%}.df-edit{color:#7a5200;background:#fff6e0;border-radius:8px;margin:8px 0 0;padding:6px 10px;font-size:13px}.df-logochip{letter-spacing:2px;color:#8fe9ff;direction:ltr;border:1.5px solid #00e5ff;border-radius:10px;padding:6px 16px;font-size:14px;font-weight:800;display:inline-block;box-shadow:0 0 10px #00e5ff55}.df-hrline{color:#fff!important;margin:8px 0 0!important;font-size:15px!important}.df-acts{gap:6px;display:flex}.df-head p{margin-top:10px}.df-logochip{padding:16px 30px;font-size:20px}.df-head{background:#022133;padding-top:10px}.df-logoimg{width:min(260px,80%);height:auto;margin:0 auto;display:block}.df-yest{margin-top:14px}.df-yest .df-btn{width:100%;margin-top:10px}.df-datepick{gap:8px;margin-top:4px;display:flex}.df-datepick select{min-width:0;min-height:46px;font:inherit;border:1px solid var(--ds-hairline);color:inherit;background:#fff;border-radius:10px;flex:1;padding:6px 8px;font-size:17px}.df-dateshow{margin-top:4px;font-size:13px;display:block}.df-check{color:var(--ds-ink-2);align-items:center;gap:8px;font-size:15px;display:flex}.df-check input{width:20px;height:20px;margin:0}.df-acts{flex-wrap:wrap}:root{--ds-page:#f6f4f1;--ds-ink:#1f252d;--ds-ink-2:#5d6672;--ds-hairline:#dcd8d2}body{color:var(--ds-ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Noto Sans Arabic,Tahoma,sans-serif}.pwa-shell{max-width:560px;padding:14px 14px 40px;padding-top:max(14px, env(safe-area-inset-top));margin:0 auto}.df-site{margin:10px 0 0}.df-site label{color:var(--ds-ink-2);font-size:13px;display:block}.df-site select{box-sizing:border-box;width:100%;min-height:46px;font:inherit;border:1px solid var(--ds-hairline);color:inherit;background:#fff;border-radius:10px;margin-top:4px;padding:6px 10px;font-size:17px;display:block}.df-newsite{flex-direction:column;gap:8px;margin-top:8px;display:flex}.df-newsite input{min-height:46px;font:inherit;border:1px solid var(--ds-hairline);box-sizing:border-box;border-radius:10px;width:100%;padding:6px 10px;font-size:17px}.df-head{padding-bottom:28px}.df-credit{color:#fff;opacity:.6;direction:rtl;font-size:9px;position:absolute;bottom:8px;left:12px}.df-danger:disabled{opacity:.45}.df-money{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;display:grid}.df-money label{color:var(--ds-ink-2);font-size:12px}.df-money input{box-sizing:border-box;width:100%;min-height:44px;font:inherit;border:1px solid var(--ds-hairline);border-radius:10px;margin-top:3px;padding:6px 10px;font-size:16px;display:block}.df-money input:disabled{color:var(--ds-ink);-webkit-text-fill-color:var(--ds-ink);opacity:1;background:#f4f7f9}.df-sum6{grid-template-columns:repeat(3,1fr)}
 /*$vite$:1*/</style>
 </head>
-<body><div id="root"></div></body>
+<body><div id="root"></div>
+<!-- جدول الأعمال اليومي (daily tasks) — additive module, added 2026-12-12 -->
+<style id="dt-style">
+/* جدول الأعمال اليومي — styles. Uses the app's own palette variables. */
+.dt-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: none;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--ds-page, #f6f4f1);
+  color: var(--ds-ink, #1f252d);
+  font-family: inherit;
+}
+.dt-root.dt-on { display: block; }
+.dt-inner { max-width: 560px; margin: 0 auto; padding: 14px 14px 40px; padding-top: max(14px, env(safe-area-inset-top)); }
+.dt-head {
+  position: relative;
+  background: #022133;
+  color: #fff;
+  border-radius: 16px;
+  padding: 12px 14px 22px;
+  overflow: hidden;
+}
+.dt-headrow { display: flex; align-items: center; gap: 10px; }
+.dt-title { font-size: 18px; font-weight: 700; }
+.dt-back {
+  font: inherit;
+  font-size: 14px;
+  color: #022133;
+  background: #8fe9ff;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 34px;
+}
+.dt-credit { position: absolute; bottom: 7px; left: 12px; font-size: 9px; opacity: .6; }
+.dt-beam { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #0000, #00e5ff, #3dffa8, #0000); box-shadow: 0 0 12px #00e5ff; }
+.dt-body { padding-top: 12px; }
+
+.dt-seg3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.dt-seg3 button {
+  font: inherit; font-size: 14px; min-height: 46px; border-radius: 12px;
+  border: 1px solid var(--ds-hairline, #dcd8d2); background: #fff; color: var(--ds-ink-2, #5d6672);
+}
+.dt-seg3 button.on { background: #0a2a43; border-color: #0a2a43; color: #fff; box-shadow: 0 0 0 2px #00e5ff55; }
+
+.dt-datebar { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; }
+.dt-arrow {
+  width: 46px; min-height: 46px; font-size: 22px; line-height: 1; font: inherit;
+  border: 1px solid var(--ds-hairline, #dcd8d2); background: #fff; color: var(--ds-ink);
+  border-radius: 12px;
+}
+.dt-arrow:disabled { opacity: .35; }
+.dt-daylabel {
+  flex: 1; text-align: center; font-weight: 700; font-size: 15px;
+  background: #fff; border: 1px solid var(--ds-hairline, #dcd8d2); border-radius: 12px;
+  padding: 11px 8px;
+}
+
+.dt-sites { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dt-sitebtn {
+  font: inherit; font-size: 16px; font-weight: 700; min-height: 64px;
+  border: 1px solid #00c2d9; background: #fff; color: #0a2a43; border-radius: 14px;
+  box-shadow: 0 0 0 2px #00e5ff22;
+}
+.dt-sitehead { display: flex; align-items: center; gap: 8px; justify-content: space-between; margin-bottom: 8px; }
+.dt-small { min-height: 38px; font-size: 13px; padding: 0 12px; }
+
+.dt-task { padding: 12px; }
+.dt-task.is-done { border-color: #0a8f6a; }
+.dt-tasktitle { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.45; }
+.dt-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dt-seg button {
+  font: inherit; font-size: 15px; min-height: 44px; border-radius: 10px;
+  border: 1px solid var(--ds-hairline, #dcd8d2); background: #f4f7f9; color: var(--ds-ink-2, #5d6672);
+}
+.dt-yes.on { background: #0a8f6a; border-color: #0a8f6a; color: #fff; font-weight: 700; }
+.dt-no.on { background: #c0392b; border-color: #c0392b; color: #fff; font-weight: 700; }
+.dt-note {
+  width: 100%; box-sizing: border-box; margin-top: 8px; font: inherit; font-size: 15px;
+  border: 1px solid var(--ds-hairline, #dcd8d2); border-radius: 10px; padding: 8px 10px;
+  background: #fff; color: var(--ds-ink); resize: vertical;
+}
+.dt-photos { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.dt-ph { position: relative; width: 74px; height: 74px; border-radius: 10px; overflow: hidden; border: 1px solid var(--ds-hairline, #dcd8d2); background: #eef2f5; padding: 0; }
+.dt-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dt-phx {
+  position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 999px;
+  border: 0; background: #c0392bdd; color: #fff; font-size: 12px; line-height: 1;
+}
+.dt-addph {
+  width: 74px; height: 74px; font: inherit; font-size: 13px; border-radius: 10px;
+  border: 1px dashed #00c2d9; background: #fff; color: #0b73b8;
+}
+
+.dt-addrow { display: flex; gap: 8px; margin: 6px 0 12px; }
+.dt-addrow input {
+  flex: 1; min-width: 0; box-sizing: border-box; min-height: 46px; font: inherit; font-size: 16px;
+  border: 1px solid var(--ds-hairline, #dcd8d2); border-radius: 10px; padding: 6px 10px; background: #fff;
+}
+.dt-select {
+  width: 100%; box-sizing: border-box; min-height: 46px; font: inherit; font-size: 16px;
+  border: 1px solid var(--ds-hairline, #dcd8d2); border-radius: 10px; padding: 6px 10px;
+  background: #fff; color: inherit; margin-bottom: 4px;
+}
+.dt-sitelist { display: grid; gap: 8px; }
+.dt-siterow { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--ds-hairline, #dcd8d2); border-radius: 12px; padding: 4px 6px 4px 12px; }
+.dt-sitelink { flex: 1; text-align: right; font: inherit; font-size: 16px; font-weight: 700; color: #0a2a43; background: 0 0; border: 0; padding: 12px 2px; }
+.dt-x { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #e5b3ad; background: #fff; color: #c0392b; font-size: 16px; line-height: 1; }
+
+.dt-row { width: 100%; text-align: right; font: inherit; color: inherit; display: block; }
+.dt-rowmeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.dt-chip { border-radius: 999px; padding: 3px 10px; font-size: 13px; color: #fff; }
+.dt-chip.ok { background: #0a8f6a; }
+.dt-chip.no { background: #c0392b; }
+.dt-chip.none { background: #9aa4ae; }
+.dt-who { color: var(--ds-ink, #1f252d); font-weight: 700; }
+.dt-tag { font-size: 11px; font-weight: 400; color: #7a5200; background: #fff6e0; border-radius: 6px; padding: 2px 6px; }
+.dt-noteview { margin-top: 6px; background: #f4f7f9; border-radius: 8px; padding: 8px 10px; font-size: 14px; color: var(--ds-ink-2, #5d6672); }
+
+.dt-sheet { position: fixed; inset: 0; z-index: 9500; background: #0007; display: flex; align-items: flex-end; }
+.dt-sheetbox { width: 100%; max-width: 560px; margin: 0 auto; background: #fff; border-radius: 18px 18px 0 0; padding: 16px 16px 26px; display: grid; gap: 8px; }
+.dt-sheetttl { font-weight: 700; font-size: 16px; text-align: center; margin-bottom: 4px; }
+.dt-zoom { position: fixed; inset: 0; z-index: 9600; background: #000d; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.dt-zoom img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+.dt-lock { background: #fff6e0; color: #7a5200; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 4px 0 10px; }
+.dt-ownmark { border-color: #00c2d9; }
+.dt-ownmark .df-name { font-size: 14px; color: #0b73b8; font-weight: 700; }
+.dt-sitename { display: block; font-size: 16px; }
+.dt-sitecount { display: block; font-size: 12px; font-weight: 400; color: #0b73b8; margin-top: 3px; }
+.dt-addph { line-height: 1.35; font-size: 12px; }
+.dt-addph.muted { border-color: #c9cfd6; color: #8a939c; }
+.dt-phcount { font-size: 11px; }
+.dt-tip { color: #7a5200; background: #fff6e0; border-radius: 8px; padding: 6px 10px; font-size: 13px; margin: 8px 0 0; }
+
+</style>
+<script id="dt-script">
+/* جدول الأعمال اليومي — daily tasks tab for Dr.Fiber HSE app.
+   Additive module: reads the app's own session token, talks to the same
+   Supabase project, and renders in a full-screen overlay. It never touches
+   the attendance screens or their data. */
+(function () {
+  'use strict';
+  var SUPA = 'https://tzpoqqhvwqrbyhnyfvty.supabase.co';
+  var KEY = 'sb_publishable_9r_LE-xxxaNSRzU-6jYkLg_PCNwvyFH';
+  var BUCKET = 'task-photos';
+  var TOK = 'sb.tok.v1';
+  var MONTHFLAG = 'dt.cleanup.v1';
+  var MAXPH = 2;
+
+  /* ---------- session + REST ---------- */
+  function tok() { try { return JSON.parse(localStorage.getItem(TOK) || 'null'); } catch (e) { return null; } }
+  function setTok(t) { try { t ? localStorage.setItem(TOK, JSON.stringify(t)) : localStorage.removeItem(TOK); } catch (e) {} }
+  async function refreshTok() {
+    var t = tok(); if (!t || !t.refresh) throw new Error('لازم تسجل دخول من جديد');
+    var r = await fetch(SUPA + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: t.refresh })
+    });
+    var j = await r.json().catch(function () { return null; });
+    if (!r.ok || !j || !j.access_token) throw new Error('انتهت الجلسة، سجل خروج ودخول تاني');
+    var n = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000 };
+    setTok(n); return n;
+  }
+  function errText(j) {
+    if (!j) return 'حصل خطأ';
+    return j.message || j.error_description || j.error || j.msg || j.hint || 'حصل خطأ';
+  }
+  async function api(path, opts, retried) {
+    opts = opts || {};
+    var t = tok();
+    if (!t) throw new Error('لازم تسجل دخول');
+    if (t.exp && t.exp - 90000 < Date.now()) { try { t = await refreshTok(); } catch (e) {} }
+    var h = { apikey: KEY, Authorization: 'Bearer ' + (t.access || KEY) };
+    var o = Object.assign({}, opts, { headers: Object.assign(h, opts.headers || {}) });
+    var r = await fetch(SUPA + path, o);
+    if (r.status === 401 && !retried) { try { await refreshTok(); } catch (e) {} return api(path, opts, true); }
+    var txt = await r.text();
+    var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { j = { message: txt }; }
+    if (!r.ok) throw new Error(errText(j));
+    return j;
+  }
+  function rpc(name, body) {
+    return api('/rest/v1/rpc/' + name, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {})
+    });
+  }
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function cairoDay(d) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date());
+  }
+  function shiftDay(day, n) {
+    var p = day.split('-').map(Number);
+    var t = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n, 12));
+    return cairoDay(t);
+  }
+  var WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  function dayLabel(day) {
+    var p = day.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2], 12));
+    var l = WD[d.getUTCDay()] + ' ' + p[2] + '/' + p[1];
+    return day === cairoDay() ? 'النهارده — ' + l : l;
+  }
+  function stamp(iso) {
+    if (!iso) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  }
+
+  function myUid() {
+    try {
+      var t = tok(); if (!t || !t.access) return null;
+      var parts = String(t.access).split('.');
+      if (parts.length < 2) return null;
+      var b = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var j = JSON.parse(atob(b));
+      return j.sub || null;
+    } catch (e) { return null; }
+  }
+
+  /* ---------- state ---------- */
+  var S = { open: false, me: null, tab: 'sites', site: null, day: cairoDay(), sites: [], tasks: [], marks: {}, photos: {}, detail: null, busy: false, err: '', tip: '', empScreen: 'sites', counts: {} };
+  var root = null, bodyEl = null, filePick = null, fileTarget = null;
+
+  /* ---------- data ---------- */
+  async function ensureMe() { if (!S.me) S.me = await rpc('whoami'); return S.me; }
+  function isAdmin() { return S.me && S.me.role === 'admin'; }
+
+  async function loadSites() {
+    var r = await api('/rest/v1/dt_sites?select=id,name,archived&order=name.asc') || [];
+    S.sites = r.filter(function (s) { return !s.archived; });
+    S.counts = {};
+    try {
+      var t = await api('/rest/v1/dt_tasks?select=site_id,hidden&day=eq.' + cairoDay()) || [];
+      t.forEach(function (x) { if (!x.hidden) S.counts[x.site_id] = (S.counts[x.site_id] || 0) + 1; });
+    } catch (e) {}
+  }
+  async function loadTasks() {
+    if (!S.site) { S.tasks = []; S.marks = {}; S.photos = {}; return; }
+    S.tasks = await api('/rest/v1/dt_tasks?select=id,site_id,day,title,hidden,created_at&site_id=eq.' + S.site + '&day=eq.' + S.day + '&order=created_at.asc') || [];
+    await loadMarks();
+  }
+  async function loadMarks() {
+    var ids = S.tasks.map(function (t) { return t.id; });
+    S.marks = {}; S.photos = {};
+    if (!ids.length) return;
+    var ms = await api('/rest/v1/dt_marks?select=id,task_id,user_id,employee_name,status,note,marked_at,updated_at&task_id=in.(' + ids.join(',') + ')') || [];
+    ms.forEach(function (m) { (S.marks[m.task_id] = S.marks[m.task_id] || []).push(m); });
+    var mids = ms.map(function (m) { return m.id; });
+    if (!mids.length) return;
+    var ps = await api('/rest/v1/dt_photos?select=id,mark_id,path&mark_id=in.(' + mids.join(',') + ')') || [];
+    ps.forEach(function (p) { (S.photos[p.mark_id] = S.photos[p.mark_id] || []).push(p); });
+  }
+
+  async function guard(fn) {
+    S.err = ''; S.busy = true; render();
+    try { await fn(); } catch (e) { S.err = e && e.message ? e.message : 'حصل خطأ'; }
+    S.busy = false; render();
+  }
+
+  /* ---------- marks ---------- */
+  async function saveMark(task, status, note) {
+    S.tip = '';
+    var body = [{ task_id: task.id, employee_name: S.me.name || '', status: status, note: note || null, updated_at: new Date().toISOString() }];
+    await api('/rest/v1/dt_marks?on_conflict=task_id,user_id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,returning=representation' },
+      body: JSON.stringify(body)
+    });
+    await loadMarks();
+  }
+
+  /* ---------- photos ---------- */
+  function pickPhoto(task, source) {
+    fileTarget = { task: task };
+    filePick.value = '';
+    filePick.setAttribute('accept', 'image/*');
+    if (source === 'camera') filePick.setAttribute('capture', 'environment');
+    else filePick.removeAttribute('capture');
+    filePick.click();
+  }
+  function loadImg(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('الصورة مش مقروءة')); };
+      im.src = u;
+    });
+  }
+  function toBlob(c, q) { return new Promise(function (res) { c.toBlob(res, 'image/jpeg', q); }); }
+  async function compress(file) {
+    var img = await loadImg(file);
+    var max = 1600, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    var sc = Math.min(1, max / Math.max(w, h));
+    w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+    var q = 0.82, b = await toBlob(c, q);
+    while (b && b.size > 380 * 1024 && q > 0.42) { q -= 0.1; b = await toBlob(c, q); }
+    return b;
+  }
+  async function uploadPhoto(task, file) {
+    if (!file || !/^image\//.test(file.type)) throw new Error('اختار صورة بس');
+    var marks = S.marks[task.id] || [];
+    if (!marks.length) throw new Error('علّم المهمة الأول (تم / لم يتم) وبعدين ارفع الصورة');
+    var mark = marks[0];
+    var have = (S.photos[mark.id] || []).length;
+    if (have >= MAXPH) throw new Error('أقصى ' + MAXPH + ' صور للمهمة');
+    var blob = await compress(file);
+    if (!blob) throw new Error('مش عارف أضغط الصورة');
+    var path = S.site + '/' + S.day + '/' + mark.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+    await api('/storage/v1/object/' + BUCKET + '/' + path, {
+      method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }, body: blob
+    });
+    await api('/rest/v1/dt_photos', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'returning=representation' },
+      body: JSON.stringify([{ mark_id: mark.id, path: path }])
+    });
+    await loadMarks();
+  }
+  async function removePhoto(p) {
+    await api('/storage/v1/object/' + BUCKET + '/' + p.path, { method: 'DELETE' }).catch(function () {});
+    await api('/rest/v1/dt_photos?id=eq.' + p.id, { method: 'DELETE' });
+    await loadMarks();
+  }
+  function photoUrl(p) { return SUPA + '/storage/v1/object/public/' + BUCKET + '/' + p.path; }
+
+  /* ---------- sites / tasks (admin) ---------- */
+  async function addSite(name) {
+    name = (name || '').trim(); if (!name) return;
+    await api('/rest/v1/dt_sites', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([{ name: name }]) });
+    await loadSites();
+  }
+  async function hideSite(site) {
+    await api('/rest/v1/dt_sites?id=eq.' + site.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ archived: true }) });
+    if (S.site === site.id) { S.site = null; S.tasks = []; }
+    await loadSites();
+  }
+  async function addTask(title) {
+    title = (title || '').trim(); if (!title || !S.site) return;
+    await api('/rest/v1/dt_tasks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([{ site_id: S.site, day: S.day, title: title }]) });
+    await loadTasks();
+  }
+  async function hideTask(task) {
+    await api('/rest/v1/dt_tasks?id=eq.' + task.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hidden: true }) });
+    await loadTasks();
+  }
+
+  /* ---------- cleanup ---------- */
+  async function maybeCleanup() {
+    var m = cairoDay().slice(0, 7);
+    try { if (localStorage.getItem(MONTHFLAG) === m) return; } catch (e) {}
+    try { await rpc('dt_cleanup_photos'); } catch (e) { return; }
+    try { localStorage.setItem(MONTHFLAG, m); } catch (e) {}
+  }
+
+  /* ---------- render ---------- */
+  function siteName(id) {
+    var s = S.sites.filter(function (x) { return x.id === id; })[0];
+    return s ? s.name : 'موقع';
+  }
+  function markOf(task) { return (S.marks[task.id] || [])[0] || null; }
+
+  function render() {
+    if (!root) return;
+    var h = '';
+    if (S.detail) h = viewDetail();
+    else if (isAdmin()) h = viewAdmin();
+    else h = viewEmployee();
+    bodyEl.innerHTML =
+      '<div class="dt-head"><div class="dt-headrow">' +
+      '<button type="button" class="dt-back" data-act="close">رجوع</button>' +
+      '<div class="dt-title">جدول الأعمال اليومي</div></div>' +
+      '<span class="dt-credit">تصميم عبدالله الساهر</span><div class="dt-beam"></div></div>' +
+      '<div class="dt-body">' + (S.err ? '<p class="df-err" role="alert">' + esc(S.err) + '</p>' : '') + h +
+      (S.busy ? '<p class="df-count">استنى...</p>' : '') + '</div>';
+    root.classList.toggle('dt-on', S.open);
+  }
+
+  function dateBar(max) {
+    return '<div class="dt-datebar">' +
+      '<button type="button" class="dt-arrow" data-act="day" data-n="-1">›</button>' +
+      '<div class="dt-daylabel">' + esc(dayLabel(S.day)) + '</div>' +
+      '<button type="button" class="dt-arrow" data-act="day" data-n="1"' + (max && S.day >= max ? ' disabled' : '') + '>‹</button>' +
+      '</div>';
+  }
+
+  function siteList(act) {
+    if (!S.sites.length) return '<p class="df-empty">مفيش مواقع لسه.</p>';
+    return '<div class="dt-sites">' + S.sites.map(function (s) {
+      var n = S.counts[s.id] || 0;
+      return '<button type="button" class="dt-sitebtn" data-act="' + act + '" data-id="' + s.id + '">' +
+        '<span class="dt-sitename">' + esc(s.name) + '</span>' +
+        '<span class="dt-sitecount">' + (n ? n + ' مهام النهارده' : 'مفيش مهام النهارده') + '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  function viewEmployee() {
+    if (S.empScreen === 'sites' || !S.site) {
+      return '<h3 class="df-h">اختار الموقع اللي إنت فيه</h3>' +
+        '<p class="df-count">' + esc(dayLabel(S.day)) + '</p>' + siteList('pick');
+    }
+    var done = 0, total = S.tasks.filter(function (t) { return !t.hidden; }).length;
+    var rows = S.tasks.filter(function (t) { return !t.hidden; }).map(function (t) {
+      var m = markOf(t); if (m && m.status === 'done') done++;
+      var ph = m ? (S.photos[m.id] || []) : [];
+      return '<div class="df-card dt-task' + (m && m.status === 'done' ? ' is-done' : '') + '">' +
+        '<div class="dt-tasktitle">' + esc(t.title) + '</div>' +
+        '<div class="dt-seg">' +
+        '<button type="button" class="dt-yes' + (m && m.status === 'done' ? ' on' : '') + '" data-act="mark" data-id="' + t.id + '" data-v="done">✓ تم</button>' +
+        '<button type="button" class="dt-no' + (m && m.status === 'not_done' ? ' on' : '') + '" data-act="mark" data-id="' + t.id + '" data-v="not_done">✕ لم يتم</button>' +
+        '</div>' +
+        (m && m.status === 'not_done' ? '<textarea class="dt-note" rows="2" placeholder="اكتب سبب عدم التنفيذ" data-act="note" data-id="' + t.id + '">' + esc(m.note || '') + '</textarea>' : '') +
+        '<div class="dt-photos">' + ph.map(function (p) {
+          return '<div class="dt-ph"><img src="' + esc(photoUrl(p)) + '" alt=""><button type="button" class="dt-phx" data-act="delph" data-id="' + p.id + '" data-path="' + esc(p.path) + '">✕</button></div>';
+        }).join('') +
+        (ph.length < MAXPH ? '<button type="button" class="dt-addph' + (m ? '' : ' muted') + '" data-act="pickph" data-id="' + t.id + '">' +
+          (m ? '＋ صورة<br><span class="dt-phcount">' + ph.length + ' من ' + MAXPH + '</span>' : '＋ صورة<br><span class="dt-phcount">علّم الأول</span>') + '</button>' : '') +
+        '</div>' +
+        (S.tip === t.id ? '<p class="dt-tip">علّم المهمة الأول (تم أو لم يتم)، وبعدها ارفع الصورة.</p>' : '') +
+        '</div>';
+    }).join('');
+    return '<div class="dt-sitehead"><button type="button" class="df-ghost dt-small" data-act="back-sites">المواقع</button>' +
+      '<b>' + esc(siteName(S.site)) + '</b></div>' +
+      dateBar(cairoDay()) +
+      (total ? '<p class="df-count">تم ' + done + ' من ' + total + '</p>' : '') +
+      (rows || '<p class="df-empty">مفيش مهام للموقع ده في اليوم ده.</p>');
+  }
+
+  function viewAdmin() {
+    var t = S.tab;
+    var seg = '<div class="dt-seg3">' +
+      ['sites|المواقع', 'tasks|المهام', 'report|التقرير'].map(function (x) {
+        var p = x.split('|');
+        return '<button type="button" class="' + (t === p[0] ? 'on' : '') + '" data-act="tab" data-v="' + p[0] + '">' + p[1] + '</button>';
+      }).join('') + '</div>';
+    var out = seg;
+    if (t === 'sites') {
+      out += '<div class="dt-addrow"><input id="dtNewSite" placeholder="اسم الموقع الجديد" /><button type="button" class="df-btn" data-act="addsite">إضافة</button></div>';
+      out += '<div class="dt-sitelist">' + (S.sites.length ? S.sites.map(function (s) {
+        return '<div class="dt-siterow"><button type="button" class="dt-sitelink" data-act="opensite" data-id="' + s.id + '">' + esc(s.name) + '</button>' +
+          '<button type="button" class="dt-x" data-act="delsite" data-id="' + s.id + '" data-name="' + esc(s.name) + '">✕</button></div>';
+      }).join('') : '<p class="df-empty">مفيش مواقع لسه.</p>') + '</div>';
+      return out;
+    }
+    if (!S.sites.length) return out + '<p class="df-empty">ضيف موقع الأول من تاب المواقع.</p>';
+    var sel = '<select class="dt-select" data-act="site">' + S.sites.map(function (s) {
+      return '<option value="' + s.id + '"' + (s.id === S.site ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+    }).join('') + '</select>';
+    if (t === 'tasks') {
+      var list = S.tasks.filter(function (x) { return !x.hidden; });
+      var locked = S.day < cairoDay();
+      return out + sel + dateBar(null) +
+        (locked ? '<p class="dt-lock">اليوم ده قفل: تقدر تشوف المهام والتقرير بس، مفيش إضافة ولا مسح.</p>' :
+          '<div class="dt-addrow"><input id="dtNewTask" placeholder="مهمة جديدة" /><button type="button" class="df-btn" data-act="addtask">إضافة</button></div>') +
+        (list.length ? list.map(function (x) {
+          return '<div class="df-card dt-task"><div class="dt-tasktitle">' + esc(x.title) + '</div>' +
+            (locked ? '' : '<button type="button" class="df-ghost dt-small" data-act="deltask" data-id="' + x.id + '">شيل المهمة</button>') + '</div>';
+        }).join('') : '<p class="df-empty">مفيش مهام في اليوم ده.</p>');
+    }
+    /* report */
+    var rows = S.tasks.map(function (x) {
+      var m = markOf(x);
+      var st = m ? (m.status === 'done' ? '<span class="dt-chip ok">✓ تم</span>' : '<span class="dt-chip no">✕ لم يتم</span>') : '<span class="dt-chip none">لسه</span>';
+      return '<button type="button" class="df-card dt-row" data-act="detail" data-id="' + x.id + '">' +
+        '<div class="dt-tasktitle">' + esc(x.title) + (x.hidden ? ' <span class="dt-tag">اتشالت</span>' : '') + '</div>' +
+        '<div class="dt-rowmeta">' + st + (m ? ' <span class="dt-who">' + esc(m.employee_name) + '</span>' : '') + '</div>' +
+        (m && m.status === 'not_done' && m.note ? '<div class="dt-noteview">' + esc(m.note) + '</div>' : '') +
+        '</button>';
+    }).join('');
+    return out + sel + dateBar(cairoDay()) + (rows || '<p class="df-empty">مفيش مهام في اليوم ده.</p>');
+  }
+
+  function viewDetail() {
+    var task = S.tasks.filter(function (x) { return x.id === S.detail; })[0];
+    if (!task) { S.detail = null; return viewAdmin(); }
+    var ms = S.marks[task.id] || [];
+    var h = '<div class="dt-sitehead"><button type="button" class="df-ghost dt-small" data-act="back-report">رجوع</button><b>' + esc(task.title) + '</b></div>' +
+      '<p class="df-count">' + esc(siteName(task.site_id)) + ' — ' + esc(dayLabel(task.day)) + '</p>';
+    var mine = ms.filter(function (m) { return m.user_id === myUid(); })[0] || null;
+    var own = '<div class="df-card dt-ownmark"><div class="df-name">تعليمك إنت</div>' +
+      '<div class="dt-seg">' +
+      '<button type="button" class="dt-yes' + (mine && mine.status === 'done' ? ' on' : '') + '" data-act="mark" data-id="' + task.id + '" data-v="done">✓ تم</button>' +
+      '<button type="button" class="dt-no' + (mine && mine.status === 'not_done' ? ' on' : '') + '" data-act="mark" data-id="' + task.id + '" data-v="not_done">✕ لم يتم</button>' +
+      '</div>' +
+      (mine && mine.status === 'not_done' ? '<textarea class="dt-note" rows="2" placeholder="اكتب سبب عدم التنفيذ" data-act="note" data-id="' + task.id + '">' + esc(mine.note || '') + '</textarea>' : '') +
+      '</div>';
+    if (!ms.length) return h + own + '<p class="df-empty">محدش علّم على المهمة دي لسه.</p>';
+    return h + own + ms.map(function (m) {
+      var ph = S.photos[m.id] || [];
+      return '<div class="df-card">' +
+        '<div class="dt-rowmeta">' + (m.status === 'done' ? '<span class="dt-chip ok">✓ تم</span>' : '<span class="dt-chip no">✕ لم يتم</span>') +
+        ' <span class="dt-who">' + esc(m.employee_name) + '</span></div>' +
+        '<div class="df-count">اتعلمت: ' + esc(stamp(m.updated_at || m.marked_at)) + (m.updated_at && m.marked_at && m.updated_at !== m.marked_at ? ' (آخر تعديل)' : '') + '</div>' +
+        (m.note ? '<div class="dt-noteview">' + esc(m.note) + '</div>' : '') +
+        (ph.length ? '<div class="dt-photos">' + ph.map(function (p) {
+          return '<button type="button" class="dt-ph big" data-act="zoom" data-src="' + esc(photoUrl(p)) + '"><img src="' + esc(photoUrl(p)) + '" alt=""></button>';
+        }).join('') + '</div>' : '<p class="df-count">مفيش صور.</p>') +
+        '</div>';
+    }).join('');
+  }
+
+  /* ---------- events ---------- */
+  function close() { S.open = false; S.detail = null; render(); }
+
+  function onAct(ev) {
+    var el = ev.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+    if (act === 'close') return close();
+    if (act === 'tab') {
+      S.tab = el.getAttribute('data-v'); S.detail = null;
+      if (S.site) return guard(loadTasks);
+      return render();
+    }
+    if (act === 'day') {
+      var n = Number(el.getAttribute('data-n'));
+      var next = shiftDay(S.day, n);
+      if (n > 0 && next > cairoDay()) return;
+      S.day = next;
+      return guard(loadTasks);
+    }
+    if (act === 'pick') { S.site = id; S.empScreen = 'tasks'; return guard(loadTasks); }
+    if (act === 'back-sites') { S.empScreen = 'sites'; S.site = null; S.tasks = []; S.marks = {}; return render(); }
+    if (act === 'opensite') { S.site = id; S.tab = 'tasks'; S.day = cairoDay(); return guard(loadTasks); }
+    if (act === 'addsite') { var v = (document.getElementById('dtNewSite') || {}).value; return guard(async function () { await addSite(v); }); }
+    if (act === 'delsite') {
+      var nm = el.getAttribute('data-name');
+      if (!window.confirm('تشيل موقع "' + nm + '"؟ المهام والتقارير القديمة هتفضل محفوظة.')) return;
+      var site = S.sites.filter(function (s) { return s.id === id; })[0];
+      return guard(function () { return hideSite(site); });
+    }
+    if (act === 'addtask') { var tv = (document.getElementById('dtNewTask') || {}).value; return guard(async function () { await addTask(tv); }); }
+    if (act === 'deltask') {
+      if (!window.confirm('تشيل المهمة دي؟ هتختفي من القائمة وتفضل في التقرير.')) return;
+      var task = S.tasks.filter(function (x) { return x.id === id; })[0];
+      return guard(function () { return hideTask(task); });
+    }
+    if (act === 'mark') {
+      var tk = S.tasks.filter(function (x) { return x.id === id; })[0];
+      var v = el.getAttribute('data-v');
+      var cur = markOf(tk);
+      return guard(function () { return saveMark(tk, v, cur ? cur.note : null); });
+    }
+    if (act === 'note') return; /* handled on blur */
+    if (act === 'pickph') {
+      var t2 = S.tasks.filter(function (x) { return x.id === id; })[0];
+      S.err = '';
+      if (!markOf(t2)) { S.tip = id; return render(); }
+      var sheet = document.getElementById('dtSheet');
+      if (sheet) sheet.remove();
+      var d = document.createElement('div');
+      d.id = 'dtSheet'; d.className = 'dt-sheet';
+      d.innerHTML = '<div class="dt-sheetbox"><div class="dt-sheetttl">صورة إثبات</div>' +
+        '<button type="button" class="df-btn" data-act="cam">كاميرا</button>' +
+        '<button type="button" class="df-ghost" data-act="gal">من المعرض</button>' +
+        '<button type="button" class="df-link" data-act="sheetx">إلغاء</button></div>';
+      d.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-act]'); if (!b) return;
+        var a = b.getAttribute('data-act');
+        d.remove();
+        if (a === 'cam') pickPhoto(t2, 'camera');
+        if (a === 'gal') pickPhoto(t2, 'gallery');
+      });
+      document.body.appendChild(d);
+      return;
+    }
+    if (act === 'delph') {
+      if (!window.confirm('تمسح الصورة؟')) return;
+      var p = { id: id, path: el.getAttribute('data-path') };
+      return guard(function () { return removePhoto(p); });
+    }
+    if (act === 'detail') { S.detail = id; return render(); }
+    if (act === 'back-report') { S.detail = null; return render(); }
+    if (act === 'zoom') {
+      var src = el.getAttribute('data-src');
+      var z = document.createElement('div');
+      z.className = 'dt-zoom';
+      z.innerHTML = '<img src="' + esc(src) + '" alt="">';
+      z.addEventListener('click', function () { z.remove(); });
+      document.body.appendChild(z);
+      return;
+    }
+  }
+
+  function onInput(ev) {
+    var el = ev.target;
+    if (el.getAttribute && el.getAttribute('data-act') === 'site') {
+      S.site = el.value; S.detail = null;
+      return guard(loadTasks);
+    }
+  }
+  function onBlur(ev) {
+    var el = ev.target;
+    if (!el.getAttribute || el.getAttribute('data-act') !== 'note') return;
+    var id = el.getAttribute('data-id');
+    var tk = S.tasks.filter(function (x) { return x.id === id; })[0];
+    var cur = tk && markOf(tk);
+    if (!tk || !cur || (cur.note || '') === el.value) return;
+    guard(function () { return saveMark(tk, cur.status, el.value); });
+  }
+  function onKey(ev) {
+    if (ev.key !== 'Enter') return;
+    var el = ev.target;
+    if (el.id === 'dtNewSite') { ev.preventDefault(); guard(function () { return addSite(el.value); }); }
+    if (el.id === 'dtNewTask') { ev.preventDefault(); guard(function () { return addTask(el.value); }); }
+  }
+
+  /* ---------- open ---------- */
+  async function open() {
+    if (!root) {
+      root = document.createElement('div');
+      root.className = 'dt-root';
+      root.setAttribute('dir', 'rtl');
+      bodyEl = document.createElement('div');
+      bodyEl.className = 'dt-inner';
+      root.appendChild(bodyEl);
+      root.addEventListener('click', onAct);
+      root.addEventListener('input', onInput);
+      root.addEventListener('blur', onBlur, true);
+      root.addEventListener('keydown', onKey);
+      filePick = document.createElement('input');
+      filePick.type = 'file'; filePick.style.display = 'none';
+      filePick.addEventListener('change', function () {
+        var f = filePick.files && filePick.files[0];
+        var tgt = fileTarget && fileTarget.task;
+        if (!f || !tgt) return;
+        guard(function () { return uploadPhoto(tgt, f); });
+      });
+      root.appendChild(filePick);
+      document.body.appendChild(root);
+    }
+    S.open = true; S.err = ''; S.detail = null;
+    render();
+    await guard(async function () {
+      await ensureMe();
+      if (!isAdmin()) S.empScreen = 'sites';
+      await loadSites();
+      if (S.site) await loadTasks();
+    });
+    maybeCleanup();
+  }
+
+  /* ---------- tab injection ---------- */
+  function mountTab() {
+    var nav = document.querySelector('nav.df-tabs');
+    if (!nav) return;
+    if (nav.querySelector('[data-dt-tab]')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-dt-tab', '1');
+    b.textContent = 'جدول الأعمال';
+    b.addEventListener('click', function () { open(); });
+    nav.appendChild(b);
+  }
+  var mo = new MutationObserver(mountTab);
+  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+  else document.addEventListener('DOMContentLoaded', function () { mo.observe(document.body, { childList: true, subtree: true }); });
+  setInterval(mountTab, 1200);
+  mountTab();
+})();
+
+</script>
+</body>
 </html>
