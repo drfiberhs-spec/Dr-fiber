@@ -493,18 +493,6 @@
         }).join('') : '<p class="df-empty">مفيش مهام في اليوم ده.</p>');
     }
     /* report */
-    var sheetCard = '<div class="df-card dt-sheetcard">' +
-      '<div class="dt-tasktitle">ورقة الشهر</div>' +
-      '<p class="dt-sheetnote">ورقة A4 للموظف في الشهر اللي تختاره.</p>' +
-      '<select class="dt-select" id="dtSheetEmp">' + (S.employees.length ? S.employees.map(function (e) {
-        var dup = S.employees.filter(function (x) { return x.name === e.name; }).length > 1;
-        var tail = dup && e.phone ? ' · ' + String(e.phone).slice(-4) : '';
-        return '<option value="' + esc(e.id) + '"' + (String(e.id) === String(S.sheetEmp) ? ' selected' : '') + '>' + esc(e.name) + esc(tail) + (e.active === false ? ' (مؤرشف)' : '') + '</option>';
-      }).join('') : '<option value="">مفيش موظفين</option>') + '</select>' +
-      '<div class="dt-addrow">' +
-      '<input type="month" id="dtSheetMonth" class="dt-month" value="' + esc(S.sheetMonth || curMonth()) + '">' +
-      '<button type="button" class="df-btn" data-act="printsheet">طباعة ورقة الشهر</button>' +
-      '</div></div>';
     var rows = S.tasks.map(function (x) {
       var m = markOf(x);
       var st = m ? (m.status === 'done' ? '<span class="dt-chip ok">✓ تم</span>' : '<span class="dt-chip no">✕ لم يتم</span>') : '<span class="dt-chip none">لسه</span>';
@@ -514,7 +502,7 @@
         (m && m.status === 'not_done' && m.note ? '<div class="dt-noteview">' + esc(m.note) + '</div>' : '') +
         '</button>';
     }).join('');
-    return out + sheetCard + sel + dateBar(cairoDay()) + (rows || '<p class="df-empty">مفيش مهام في اليوم ده.</p>');
+    return out + sel + dateBar(cairoDay()) + (rows || '<p class="df-empty">مفيش مهام في اليوم ده.</p>');
   }
 
   function viewDetail() {
@@ -554,12 +542,6 @@
     if (!el) return;
     var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
     if (act === 'close') return close();
-    if (act === 'printsheet') {
-      var eEl = document.getElementById('dtSheetEmp'), mEl = document.getElementById('dtSheetMonth');
-      if (eEl) S.sheetEmp = eEl.value;
-      if (mEl) S.sheetMonth = mEl.value;
-      return guard(printSheet);
-    }
     if (act === 'tab') {
       S.tab = el.getAttribute('data-v'); S.detail = null;
       if (S.site) return guard(loadTasks);
@@ -637,8 +619,6 @@
 
   function onInput(ev) {
     var el = ev.target;
-    if (el && el.id === 'dtSheetEmp') { S.sheetEmp = el.value; return; }
-    if (el && el.id === 'dtSheetMonth') { S.sheetMonth = el.value; return; }
     if (el.getAttribute && el.getAttribute('data-act') === 'site') {
       S.site = el.value; S.detail = null;
       return guard(loadTasks);
@@ -766,6 +746,129 @@
     maybeCleanup();
   }
 
+  /* ---------- ورقة الشهر: the print card inside the app's تقرير الشهر screen ---------- */
+  var sheetEmpBusy = false;
+
+  function sheetReportMonth() {
+    var el = document.querySelector('bdi.df-dateshow');
+    var t = el ? String(el.textContent || '').trim() : '';
+    return /^\d{4}-\d{2}$/.test(t) ? t : '';
+  }
+
+  function buildSheetCard() {
+    var wrap = document.createElement('div');
+    wrap.className = 'df-card dt-sheetcard';
+    wrap.id = 'dt-sheet-card';
+    wrap.innerHTML =
+      '<div class="df-name">ورقة الشهر</div>' +
+      '<p class="dt-sheetnote">ورقة A4 للموظف في الشهر اللي تختاره.</p>' +
+      '<select class="dt-select" id="dtSheetEmp" aria-label="الموظف"></select>' +
+      '<div class="dt-addrow">' +
+      '<input type="month" id="dtSheetMonth" class="dt-month" aria-label="شهر الورقة">' +
+      '<button type="button" class="df-btn" id="dtSheetPrint">طباعة ورقة الشهر</button>' +
+      '</div>' +
+      '<p class="df-err" id="dtSheetErr" role="alert" style="display:none"></p>';
+    return wrap;
+  }
+
+  function fillSheetEmployees(card) {
+    var sel = card.querySelector('#dtSheetEmp');
+    if (!sel) return;
+    var list = S.employees || [];
+    if (!list.length) {
+      if (sel.options.length !== 1 || sel.value !== '') sel.innerHTML = '<option value="">مفيش موظفين</option>';
+      return;
+    }
+    var html = list.map(function (e) {
+      var dup = list.filter(function (x) { return x.name === e.name; }).length > 1;
+      var tail = dup && e.phone ? ' \u00b7 ' + String(e.phone).slice(-4) : '';
+      var picked = String(e.id) === String(S.sheetEmp) ? ' selected' : '';
+      return '<option value="' + esc(e.id) + '"' + picked + '>' + esc(e.name) + esc(tail) + (e.active === false ? ' (مؤرشف)' : '') + '</option>';
+    }).join('');
+    if (sel.innerHTML !== html) sel.innerHTML = html;
+  }
+
+  async function sheetCardPrint(card) {
+    var errEl = card.querySelector('#dtSheetErr');
+    var btn = card.querySelector('#dtSheetPrint');
+    var eEl = card.querySelector('#dtSheetEmp');
+    var mEl = card.querySelector('#dtSheetMonth');
+    if (eEl) S.sheetEmp = eEl.value;
+    if (mEl) S.sheetMonth = mEl.value;
+    if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
+    var label = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'بجهّز...'; }
+    try { await printSheet(); }
+    catch (e) {
+      if (errEl) {
+        errEl.textContent = (e && e.message) || 'حصل خطأ، جرب تاني';
+        errEl.style.display = 'block';
+      }
+    }
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+  }
+
+  var sheetMounting = false;
+  var sheetCardSig = null;
+
+  /* the report screen's own month picker: it has الشهر but no اليوم select */
+  function sheetReportBox() {
+    var boxes = document.querySelectorAll('div.df-big');
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i];
+      if (box.closest && box.closest('#dt-root')) continue;
+      if (box.querySelector('select[aria-label="\u0627\u0644\u0634\u0647\u0631"]') && !box.querySelector('select[aria-label="\u0627\u0644\u064a\u0648\u0645"]')) return box;
+    }
+    return null;
+  }
+
+  function sheetEmpSig() {
+    return (S.employees || []).map(function (e) {
+      return String(e.id) + ':' + String(e.name) + ':' + String(e.phone || '') + ':' + (e.active === false ? '0' : '1');
+    }).join('|');
+  }
+
+  function mountSheetCard() {
+    if (sheetMounting) return;
+    sheetMounting = true;
+    try { sheetMountCard(); } catch (e) {} finally { sheetMounting = false; }
+  }
+
+  /* Steady state writes nothing at all: that is what keeps the observer quiet. */
+  function sheetMountCard() {
+    var card = document.getElementById('dt-sheet-card');
+    var anchor = sheetReportBox();
+    if (!anchor) {
+      if (card && card.parentNode) card.parentNode.removeChild(card);
+      sheetCardSig = null;
+      return;
+    }
+    if (card && card.parentNode === anchor.parentNode) {
+      if (sheetCardSig !== sheetEmpSig()) { sheetCardSig = sheetEmpSig(); fillSheetEmployees(card); }
+      return;
+    }
+    if (card && card.parentNode) card.parentNode.removeChild(card);
+    card = buildSheetCard();
+    var mEl = card.querySelector('#dtSheetMonth');
+    if (mEl) mEl.value = S.sheetMonth || sheetReportMonth() || curMonth();
+    sheetCardSig = sheetEmpSig();
+    fillSheetEmployees(card);
+    var btn = card.querySelector('#dtSheetPrint');
+    if (btn) btn.addEventListener('click', function () { sheetCardPrint(card); });
+    var sel = card.querySelector('#dtSheetEmp');
+    if (sel) sel.addEventListener('change', function () { S.sheetEmp = sel.value; });
+    if (mEl) mEl.addEventListener('change', function () { S.sheetMonth = mEl.value; });
+    anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    if (!S.employees.length && !sheetEmpBusy) {
+      sheetEmpBusy = true;
+      loadEmployees().then(function () {
+        sheetEmpBusy = false;
+        sheetCardSig = null;
+        mountSheetCard();
+      }).catch(function () { sheetEmpBusy = false; });
+    }
+  }
+
   /* ---------- tab injection ---------- */
   function mountTab() {
     var nav = document.querySelector('nav.df-tabs');
@@ -778,11 +881,12 @@
     b.addEventListener('click', function () { open(); });
     nav.appendChild(b);
   }
-  var mo = new MutationObserver(mountTab);
+  var mo = new MutationObserver(function () { mountTab(); mountSheetCard(); });
   if (document.body) mo.observe(document.body, { childList: true, subtree: true });
   else document.addEventListener('DOMContentLoaded', function () { mo.observe(document.body, { childList: true, subtree: true }); });
-  setInterval(mountTab, 1200);
+  setInterval(function () { mountTab(); mountSheetCard(); }, 1200);
   mountTab();
+  mountSheetCard();
 })();
 
 </script>
