@@ -411,11 +411,13 @@
     root.classList.toggle('dt-on', S.open);
   }
 
-  function dateBar(max) {
+  function dayCap() { return isAdmin() ? shiftDay(cairoDay(), 31) : cairoDay(); }
+  function dateBar() {
+    var cap = dayCap();
     return '<div class="dt-datebar">' +
       '<button type="button" class="dt-arrow" data-act="day" data-n="-1">›</button>' +
       '<div class="dt-daylabel">' + esc(dayLabel(S.day)) + '</div>' +
-      '<button type="button" class="dt-arrow" data-act="day" data-n="1"' + (max && S.day >= max ? ' disabled' : '') + '>‹</button>' +
+      '<button type="button" class="dt-arrow" data-act="day" data-n="1"' + (S.day >= cap ? ' disabled' : '') + '>‹</button>' +
       '</div>';
   }
 
@@ -550,7 +552,7 @@
     if (act === 'day') {
       var n = Number(el.getAttribute('data-n'));
       var next = shiftDay(S.day, n);
-      if (n > 0 && next > cairoDay()) return;
+      if (n > 0 && next > cairoDay() && next > dayCap()) return;
       S.day = next;
       return guard(loadTasks);
     }
