@@ -497,7 +497,9 @@
       '<div class="dt-tasktitle">ورقة الشهر</div>' +
       '<p class="dt-sheetnote">ورقة A4 للموظف في الشهر اللي تختاره.</p>' +
       '<select class="dt-select" id="dtSheetEmp">' + (S.employees.length ? S.employees.map(function (e) {
-        return '<option value="' + esc(e.id) + '"' + (String(e.id) === String(S.sheetEmp) ? ' selected' : '') + '>' + esc(e.name) + (e.active === false ? ' (مؤرشف)' : '') + '</option>';
+        var dup = S.employees.filter(function (x) { return x.name === e.name; }).length > 1;
+        var tail = dup && e.phone ? ' · ' + String(e.phone).slice(-4) : '';
+        return '<option value="' + esc(e.id) + '"' + (String(e.id) === String(S.sheetEmp) ? ' selected' : '') + '>' + esc(e.name) + esc(tail) + (e.active === false ? ' (مؤرشف)' : '') + '</option>';
       }).join('') : '<option value="">مفيش موظفين</option>') + '</select>' +
       '<div class="dt-addrow">' +
       '<input type="month" id="dtSheetMonth" class="dt-month" value="' + esc(S.sheetMonth || curMonth()) + '">' +
@@ -659,28 +661,70 @@
   }
 
   /* ---------- ورقة الشهر ---------- */
-  async function fetchMonth(empId, ym) {
+  function sheetMonthName(ym) {
+    var m = +ym.slice(5, 7);
+    var names = (window.DTSheetCore && window.DTSheetCore.MONTHS) || [];
+    return (names[m - 1] || ym) + ' ' + ym.slice(0, 4);
+  }
+
+  function sheetRange(ym) {
     var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
     var last = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    var from = ym + '-01', to = ym + '-' + (last < 10 ? '0' + last : last);
-    var base = '/rest/v1/attendance?select=';
-    var tail = '&employee_id=eq.' + encodeURIComponent(empId) + '&day=gte.' + from + '&day=lte.' + to + '&order=day.asc';
-    try { return await api(base + 'employee_id,day,status,overtime,note,site_id,custody,advance' + tail) || []; }
-    catch (e) { return await api(base + 'employee_id,day,status,overtime,note' + tail) || []; }
+    return { from: ym + '-01', to: ym + '-' + (last < 10 ? '0' + last : last) };
+  }
+
+  /* Loads the whole month the same way the report screen does: no employee filter,
+     then the sheet filters by employee on the client. The reason the server gives
+     is never swallowed: it reaches the card. */
+  async function fetchMonthRows(ym) {
+    var t = sheetRange(ym);
+    var tail = '&day=gte.' + t.from + '&day=lte.' + t.to + '&order=day.asc';
+    var res, lastErr = null;
+    var selects = [
+      'employee_id,day,status,overtime,note,site_id,custody,advance',
+      'employee_id,day,status,overtime,note,site_id',
+      'employee_id,day,status,overtime,note'
+    ];
+    for (var i = 0; i < selects.length; i++) {
+      try { res = await api('/rest/v1/attendance?select=' + selects[i] + tail); lastErr = null; break; }
+      catch (e) { lastErr = e; res = null; }
+    }
+    if (lastErr) throw new Error('مقدرتش أقرا الحضور: ' + (lastErr.message || 'خطأ من السيرفر'));
+    if (!Array.isArray(res)) throw new Error('رد السيرفر عن الحضور مش مفهوم، جرب تاني.');
+    return res;
   }
 
   async function printSheet() {
     var empId = S.sheetEmp, ym = S.sheetMonth || curMonth();
     if (!empId) throw new Error('اختار الموظف الأول');
     if (!/^\d{4}-\d{2}$/.test(ym)) throw new Error('اختار الشهر الأول');
+    if (!S.employees.length) { try { await loadEmployees(); } catch (e) {} }
     var emp = S.employees.filter(function (e) { return String(e.id) === String(empId); })[0];
-    var rows = await fetchMonth(empId, ym);
-    var sites = await api('/rest/v1/sites?select=id,name,archived&order=name.asc') || [];
+
+    var month = await fetchMonthRows(ym);
+    var rows = month.filter(function (r) { return String(r.employee_id) === String(empId); });
+
+    if (!rows.length) {
+      if (!month.length) throw new Error('مفيش أي تسجيل حضور في ' + sheetMonthName(ym) + '، فمفيش حاجة تتطبع.');
+      var by = {};
+      month.forEach(function (r) { var k = String(r.employee_id); by[k] = (by[k] || 0) + 1; });
+      var list = Object.keys(by).map(function (k) {
+        var e2 = S.employees.filter(function (x) { return String(x.id) === k; })[0];
+        return (e2 ? e2.name : 'موظف مش في القائمة (' + k + ')') + ': ' + by[k] + ' تسجيل';
+      }).join('، ');
+      throw new Error('مفيش تسجيلات لـ' + (emp ? emp.name : 'الموظف المختار') + ' في ' + sheetMonthName(ym) +
+        '. اللي موجود في الشهر: ' + list + '. اختار الموظف الصح من القائمة واطبع تاني.');
+    }
+
+    var sites;
+    try { sites = await api('/rest/v1/sites?select=id,name,archived&order=name.asc'); }
+    catch (e) { sites = await api('/rest/v1/sites?select=id,name&order=name.asc'); }
     var names = {};
-    sites.forEach(function (s) { names[s.id] = s.name; });
+    (sites || []).forEach(function (s) { names[String(s.id)] = s.name; });
+
     var html = window.DTSheetCore.build({
       empName: emp ? emp.name : '', ym: ym, rows: rows,
-      siteName: function (id) { return names[id] || ''; }
+      siteName: function (id) { return names[String(id)] || ''; }
     });
     window.DTSheetPrint.show(html);
   }
@@ -855,6 +899,19 @@
     });
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* day comes back as YYYY-MM-DD, sometimes with a time or as dd/mm/yyyy */
+  function dayKey(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+    if (m) return m[3] + '-' + pad2(+m[2]) + '-' + pad2(+m[1]);
+    return s.slice(0, 10);
+  }
+  function statusOf(r) {
+    return String((r && r.status) == null ? '' : r.status).replace(/\s+/g, ' ').trim();
+  }
   function num(v) {
     var n = Number(v);
     if (!isFinite(n) || n === 0) return '';
@@ -872,7 +929,7 @@
     var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
     var last = new Date(Date.UTC(y, m, 0)).getUTCDate();
     var byDay = {};
-    (o.rows || []).forEach(function (r) { if (r && r.day) byDay[String(r.day).slice(0, 10)] = r; });
+    (o.rows || []).forEach(function (r) { var k = r ? dayKey(r.day) : ''; if (k) byDay[k] = r; });
     var siteName = typeof o.siteName === 'function' ? o.siteName : function () { return ''; };
 
     var body = '';
@@ -882,10 +939,11 @@
       var wd = WD[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()];
       var site = '', hrs = '', adv = '', cus = '', note = '';
       if (r) {
-        if (r.status === 'يوم عمل') site = r.site_id ? (siteName(r.site_id) || '') : '';
-        else if (r.status === 'إجازة مدفوعة') site = 'اعاشة';
-        else if (r.status === 'غياب') site = 'اجازة';
-        else site = r.site_id ? (siteName(r.site_id) || '') : '';
+        var st = statusOf(r);
+        var siteOf = r.site_id ? (siteName(r.site_id) || '') : '';
+        if (st.indexOf('مدفوعة') !== -1) site = 'اعاشة';
+        else if (st.indexOf('غياب') !== -1) site = 'اجازة';
+        else site = siteOf;
         hrs = num(r.overtime);
         adv = money(r.advance);
         cus = money(r.custody);
