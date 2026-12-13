@@ -680,6 +680,7 @@
     if (!/^\d{4}-\d{2}$/.test(ym)) throw new Error('اختار الشهر الأول');
     if (!S.employees.length) { try { await loadEmployees(); } catch (e) {} }
     var emp = S.employees.filter(function (e) { return String(e.id) === String(empId); })[0];
+    if (emp && String(emp.role || '') === 'admin') throw new Error('الأدمن مش بيدخل ورقة الشهر، اختار موظف.');
 
     var month = await fetchMonthRows(ym);
     var rows = month.filter(function (r) { return String(r.employee_id) === String(empId); });
@@ -702,11 +703,13 @@
     var names = {};
     (sites || []).forEach(function (s) { names[String(s.id)] = s.name; });
 
+    var siteNameFn = function (id) { return names[String(id)] || ''; };
     var html = window.DTSheetCore.build({
-      empName: emp ? emp.name : '', ym: ym, rows: rows,
-      siteName: function (id) { return names[String(id)] || ''; }
+      empName: emp ? emp.name : '', ym: ym, rows: rows, siteName: siteNameFn
     });
+    var info = (window.DTSheetCore && window.DTSheetCore.issues) ? window.DTSheetCore.issues(rows, siteNameFn) : { unmatched: [], noSite: [] };
     window.DTSheetPrint.show(html);
+    return info;
   }
 
   /* ---------- open ---------- */
@@ -774,7 +777,7 @@
   function fillSheetEmployees(card) {
     var sel = card.querySelector('#dtSheetEmp');
     if (!sel) return;
-    var list = S.employees || [];
+    var list = (S.employees || []).filter(function (e) { return String(e.role || '') !== 'admin'; });
     if (!list.length) {
       if (sel.options.length !== 1 || sel.value !== '') sel.innerHTML = '<option value="">مفيش موظفين</option>';
       return;
@@ -786,6 +789,7 @@
       return '<option value="' + esc(e.id) + '"' + picked + '>' + esc(e.name) + esc(tail) + (e.active === false ? ' (مؤرشف)' : '') + '</option>';
     }).join('');
     if (sel.innerHTML !== html) sel.innerHTML = html;
+    if (sel.value !== S.sheetEmp) S.sheetEmp = sel.value;
   }
 
   async function sheetCardPrint(card) {
@@ -795,13 +799,27 @@
     var mEl = card.querySelector('#dtSheetMonth');
     if (eEl) S.sheetEmp = eEl.value;
     if (mEl) S.sheetMonth = mEl.value;
-    if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
+    if (errEl) { errEl.className = 'df-err'; errEl.textContent = ''; errEl.style.display = 'none'; }
     var label = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'بجهّز...'; }
-    try { await printSheet(); }
-    catch (e) {
+    try {
+      var res = await printSheet();
+      var notes = [];
+      if (res && res.noSite && res.noSite.length) {
+        notes.push('\u0641\u064A \u0623\u064A\u0627\u0645 \u0645\u0633\u062C\u0644\u0629 \u064A\u0648\u0645 \u0639\u0645\u0644 \u0645\u0646 \u063A\u064A\u0631 \u0645\u0648\u0642\u0639: ' + res.noSite.join('\u060C ') + '. \u0646\u0632\u0644\u062A \u0641\u0627\u0636\u064A\u0629 \u0641\u064A \u0627\u0644\u0648\u0631\u0642\u0629.');
+      }
+      if (res && res.unmatched && res.unmatched.length) {
+        notes.push('\u0641\u064A \u0627\u0644\u0634\u0647\u0631 \u062F\u0647 \u062D\u0627\u0644\u0627\u062A \u0645\u0634 \u0645\u0639\u0631\u0648\u0641\u0629: ' + res.unmatched.join('\u060C ') + '. \u0627\u0644\u0623\u064A\u0627\u0645 \u062F\u064A \u0646\u0632\u0644\u062A \u0641\u0627\u0636\u064A\u0629 \u0641\u064A \u0627\u0644\u0648\u0631\u0642\u0629.');
+      }
+      if (errEl && notes.length) {
+        errEl.className = 'dt-sheetwarn';
+        errEl.textContent = notes.join(' ');
+        errEl.style.display = 'block';
+      }
+    } catch (e) {
       if (errEl) {
-        errEl.textContent = (e && e.message) || 'حصل خطأ، جرب تاني';
+        errEl.className = 'df-err';
+        errEl.textContent = (e && e.message) || '\u062D\u0635\u0644 \u062E\u0637\u0623\u060C \u062C\u0631\u0628 \u062A\u0627\u0646\u064A';
         errEl.style.display = 'block';
       }
     }
@@ -897,6 +915,7 @@
 
 .dt-sheetcard .dt-sheetnote { margin: 2px 0 8px; font-size: 12px; color: var(--ds-ink-2, #5d6672); }
 .dt-sheetcard .dt-month { direction: ltr; text-align: center; }
+.dt-sheetcard .dt-sheetwarn { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: #8a5a00; background: #fff6e5; border: 1px solid #f0d9a8; border-radius: 10px; padding: 8px 10px; }
 
 #dt-sheet-wrap .sh {
   width: 194mm;
@@ -1013,8 +1032,48 @@
     if (m) return m[3] + '-' + pad2(+m[2]) + '-' + pad2(+m[1]);
     return s.slice(0, 10);
   }
-  function statusOf(r) {
-    return String((r && r.status) == null ? '' : r.status).replace(/\s+/g, ' ').trim();
+  /* status can arrive as the app's Arabic label or as its 0/1/2 index */
+  function norm(v) {
+    var s = String(v == null ? '' : v);
+    s = s.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+    s = s.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647');
+    return s.replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function statusKind(r) {
+    var s = norm(r && r.status);
+    if (!s) return 'none';
+    if (s === '0') return 'work';
+    if (s === '1') return 'absent';
+    if (s === '2') return 'paid';
+    if (s.indexOf('\u0645\u062F\u0641\u0648\u0639') !== -1) return 'paid';
+    if (s.indexOf('\u063A\u064A\u0627\u0628') !== -1) return 'absent';
+    if (s.indexOf('\u0627\u062C\u0627\u0632') !== -1) return 'paid';
+    if (s.indexOf('\u0639\u0645\u0644') !== -1) return 'work';
+    if (s.indexOf('paid') !== -1) return 'paid';
+    if (s.indexOf('absent') !== -1 || s.indexOf('absence') !== -1) return 'absent';
+    if (s.indexOf('work') !== -1) return 'work';
+    return 'other';
+  }
+  function issues(rows, siteName) {
+    var out = { unmatched: [], noSite: [] }, seen = {};
+    (rows || []).forEach(function (r) {
+      if (!r) return;
+      var kind = statusKind(r);
+      var raw = String(r.status != null ? r.status : '').trim();
+      if (kind === 'other' && raw && !seen['s:' + raw]) { seen['s:' + raw] = 1; out.unmatched.push(raw); }
+      if (kind === 'work') {
+        var name = (r.site_id && typeof siteName === 'function') ? (siteName(r.site_id) || '') : '';
+        if (!name) {
+          var k = dayKey(r.day);
+          var mm = k.slice(5, 7), dd = k.slice(8, 10);
+          if (mm && dd && !seen['d:' + k]) {
+            seen['d:' + k] = 1;
+            out.noSite.push(String(+dd) + '/' + String(+mm));
+          }
+        }
+      }
+    });
+    return out;
   }
   function num(v) {
     var n = Number(v);
@@ -1043,10 +1102,10 @@
       var wd = WD[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()];
       var site = '', hrs = '', adv = '', cus = '', note = '';
       if (r) {
-        var st = statusOf(r);
+        var kind = statusKind(r);
         var siteOf = r.site_id ? (siteName(r.site_id) || '') : '';
-        if (st.indexOf('مدفوعة') !== -1) site = 'اعاشة';
-        else if (st.indexOf('غياب') !== -1) site = 'اجازة';
+        if (kind === 'paid') site = 'اعاشة';
+        else if (kind === 'absent') site = 'اجازة';
         else site = siteOf;
         hrs = num(r.overtime);
         adv = money(r.advance);
@@ -1093,7 +1152,7 @@
     return h;
   }
 
-  var API = { build: build, esc: esc, MONTHS: MONTHS, WD: WD };
+  var API = { build: build, esc: esc, MONTHS: MONTHS, WD: WD, issues: issues, statusKind: statusKind };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else window.DTSheetCore = API;
 })();
